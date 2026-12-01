@@ -10,4 +10,4 @@ RUN pip install --no-cache-dir \
 # Create an isolated environment for dbt
 # Install dbt Core with the Snowflake adapter
 RUN python -m venv /opt/airflow/dbt_venv && \
-    /opt/airflow/dbt_venv/bin/pip install --no-cache-dir "dbt-snowflake==1.12.5"
+    /opt/airflow/dbt_venv/bin/pip install --no-cache-dir --timeout 120 --retries 10 "dbt-snowflake==1.12.5"
